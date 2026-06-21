@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎁 Món Quà Cho Bạn Kiều 💗</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fce4ec 0%, #f8bbd0 40%, #f48fb1 100%);
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ── NỀN HOA RƠI & TIM ── */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── 2 TRÁI TIM GÓC ── */
+        .corner-heart {
+            position: fixed;
+            font-size: 70px;
+            z-index: 10;
+            animation: heartBeat 1.8s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(233, 30, 99, 0.5));
+            user-select: none;
+        }
+        .corner-heart.left {
+            top: 20px;
+            left: 20px;
+            transform-origin: center;
+        }
+        .corner-heart.right {
+            top: 20px;
+            right: 20px;
+            transform-origin: center;
+        }
+        @keyframes heartBeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            15% {
+                transform: scale(1.25);
+            }
+            30% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(1.15);
+            }
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        /* ── MAIN CARD ── */
+        .main-card {
+            position: relative;
+            z-index: 5;
+            background: rgba(255, 255, 255, 0.70);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 60px 60px 40px 40px;
+            padding: 40px 36px 30px;
+            max-width: 820px;
+            width: 94%;
+            margin: 80px 20px 100px;
+            box-shadow: 0 30px 80px rgba(233, 30, 99, 0.25),
+                0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        /* ── ẢNH NỀN TRONG HỘP QUÀ ── */
+        .gift-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 20px;
+            margin: 10px auto 15px;
+            display: block;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            border: 3px solid white;
+        }
+
+        /* ── TIÊU ĐỀ ── */
+        .title-wrap {
+            margin-bottom: 18px;
+        }
+        .title-wrap h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #880e4f;
+            text-shadow: 0 4px 20px rgba(233, 30, 99, 0.3);
+            letter-spacing: 2px;
+        }
+        .title-wrap .sub {
+            font-size: 1.05rem;
+            color: #6a1b4a;
+            font-weight: 600;
+            background: rgba(248, 187, 208, 0.5);
+            display: inline-block;
+            padding: 4px 24px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ── HỘP QUÀ ── */
+        .gift-section {
+            margin: 18px 0 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gift-box-wrap {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gift-box-wrap:hover {
+            transform: scale(1.02);
+        }
+
+        .gift-box {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: radial-gradient(circle at 30% 30%, #f06292, #d81b60);
+            border-radius: 24px 24px 12px 12px;
+            box-shadow: 0 16px 50px rgba(216, 27, 96, 0.45),
+                inset 0 -6px 0 rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 3px solid #fce4ec;
+        }
+        .gift-box .lid {
+            position: absolute;
+            top: -28px;
+            left: -8px;
+            width: calc(100% + 16px);
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #ec407a, #ad1457);
+            border-radius: 16px 16px 0 0;
+            border: 3px solid #fce4ec;
+            border-bottom: none;
+            box-shadow: 0 -4px 20px rgba(216, 27, 96, 0.3);
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: bottom center;
+            z-index: 2;
+        }
+        .gift-box .ribbon-h {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 18px;
+            background: #ffd54f;
+            transform: translateY(-50%);
+            z-index: 3;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .gift-box .ribbon-v {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 18px;
+            height: 100%;
+            background: #ffd54f;
+            transform: translateX(-50%);
+            z-index: 3;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+        }
+        .gift-box .bow {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            font-size: 48px;
+            filter: drop-shadow(0 4px 12px rgba(255, 193, 7, 0.5));
+            line-height: 1;
+            transition: all 0.5s;
+        }
+
+        /* hộp mở */
+        .gift-box.open .lid {
+            transform: rotateX(-120deg) translateY(-20px);
+            opacity: 0;
+        }
+        .gift-box.open .bow {
+            transform: translateX(-50%) scale(0.5) translateY(-40px);
+            opacity: 0;
+        }
+        .gift-box.open {
+            transform: scale(0.92);
+            box-shadow: 0 8px 30px rgba(216, 27, 96, 0.3);
+        }
+
+        .gift-box .gift-icon {
+            font-size: 64px;
+            z-index: 1;
+            filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.15));
+            transition: all 0.5s;
+        }
+        .gift-box.open .gift-icon {
+            transform: scale(1.3) rotate(8deg);
+        }
+
+        /* countdown */
+        .countdown-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            border-radius: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+        .countdown-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .countdown-number {
+            font-size: 72px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+            font-family: 'Dancing Script', cursive;
+            animation: popNum 0.8s ease-out;
+        }
+        @keyframes popNum {
+            0% {
+                transform: scale(0.2);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* nút mở */
+        .btn-open {
+            margin-top: 20px;
+            padding: 16px 48px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ec407a, #d81b60);
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(216, 27, 96, 0.4);
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            font-family: 'Quicksand', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-open:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 16px 56px rgba(216, 27, 96, 0.5);
+        }
+        .btn-open:active {
+            transform: scale(0.95);
+        }
+        .btn-open:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* ── KHU VỰC TIN NHẮN ── */
+        .msg-area {
+            margin: 22px 0 10px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 6px;
+            scroll-behavior: smooth;
+        }
+        .msg-area::-webkit-scrollbar {
+            width: 6px;
+        }
+        .msg-area::-webkit-scrollbar-track {
+            background: rgba(248, 187, 208, 0.2);
+            border-radius: 20px;
+        }
+        .msg-area::-webkit-scrollbar-thumb {
+            background: #ec407a;
+            border-radius: 20px;
+        }
+
+        .msg-item {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(6px);
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            border-radius: 20px 20px 20px 8px;
+            border-left: 5px solid #ec407a;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            animation: slideMsg 0.5s ease-out;
+            font-size: 1rem;
+            color: #4a1a2e;
+            line-height: 1.5;
+            text-align: left;
+            transition: all 0.2s;
+        }
+        .msg-item .heart-inline {
+            color: #e91e63;
+        }
+        @keyframes slideMsg {
+            0% {
+                opacity: 0;
+                transform: translateX(30px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .msg-counter {
+            font-size: 0.85rem;
+            color: #6a1b4a;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 4px 18px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        /* ── CHỮ KÝ ── */
+        .signature {
+            margin-top: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #880e4f;
+            text-shadow: 0 2px 16px rgba(233, 30, 99, 0.2);
+            letter-spacing: 1px;
+            border-top: 2px dashed rgba(233, 30, 99, 0.25);
+            padding-top: 18px;
+        }
+        .signature span {
+            display: inline-block;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .main-card {
+                padding: 24px 16px 20px;
+                border-radius: 40px;
+                margin: 60px 12px 80px;
+            }
+            .title-wrap h1 {
+                font-size: 2rem;
+            }
+            .gift-box-wrap {
+                width: 150px;
+                height: 150px;
+            }
+            .gift-box .gift-icon {
+                font-size: 48px;
+            }
+            .gift-box .bow {
+                font-size: 36px;
+                top: -8px;
+            }
+            .gift-box .lid {
+                height: 32px;
+                top: -22px;
+            }
+            .btn-open {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+            .corner-heart {
+                font-size: 44px !important;
+            }
+            .corner-heart.left {
+                top: 10px;
+                left: 10px;
+            }
+            .corner-heart.right {
+                top: 10px;
+                right: 10px;
+            }
+            .countdown-number {
+                font-size: 48px;
+            }
+            .msg-item {
+                font-size: 0.9rem;
+                padding: 10px 14px;
+            }
+            .signature {
+                font-size: 1.3rem;
+            }
+            .gift-image {
+                max-width: 200px;
+            }
+        }
+        @media (max-width: 400px) {
+            .gift-box-wrap {
+                width: 120px;
+                height: 120px;
+            }
+            .gift-box .gift-icon {
+                font-size: 38px;
+            }
+            .gift-box .bow {
+                font-size: 28px;
+                top: -4px;
+            }
+            .gift-box .lid {
+                height: 26px;
+                top: -18px;
+            }
+            .btn-open {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            .title-wrap h1 {
+                font-size: 1.6rem;
+            }
+            .gift-image {
+                max-width: 150px;
+            }
+        }
+
+        /* trạng thái loading nhẹ */
+        .hidden {
+            display: none !important;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── HIỆU ỨNG RƠI (Particle) ── */
+        .falling-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            font-size: 28px;
+            animation: fallDown linear forwards;
+            user-select: none;
+            opacity: 0.85;
+        }
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-80px) rotate(0deg) scale(0.6);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(1);
+                opacity: 0.1;
+            }
+        }
+
+        /* tin nhắn chờ */
+        .waiting-msg {
+            color: #6a1b4a;
+            font-size: 1.1rem;
+            padding: 30px 10px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 2 TRÁI TIM GÓC -->
+    <div class="corner-heart left">❤️</div>
+    <div class="corner-heart right">❤️</div>
+
+    <!-- CANVAS CHO HẠT RƠI (dùng DOM thay vì canvas để dễ) -->
+    <div id="particles-container"></div>
+
+    <!-- MAIN CARD -->
+    <div class="main-card" id="app">
+
+        <div class="title-wrap">
+            <h1>🌸 Gửi Bạn Kiều 🌸</h1>
+            <div class="sub">💗 Món quà từ trái tim 💗</div>
+        </div>
+
+        <!-- HỘP QUÀ -->
+        <div class="gift-section">
+            <!-- Ảnh trang trí bên trên hộp quà -->
+            <img class="gift-image" src="https://sf-static.upanhlaylink.com/img/image_20260621ca0c5de8bc12158612facefeb3f68128.jpg" alt="Hình ảnh dành tặng bạn Kiều" />
+
+            <div class="gift-box-wrap" id="giftWrap">
+                <div class="gift-box" id="giftBox">
+                    <div class="lid"></div>
+                    <div class="ribbon-h"></div>
+                    <div class="ribbon-v"></div>
+                    <div class="bow">🎀</div>
+                    <div class="gift-icon">🎁</div>
+                    <!-- countdown -->
+                    <div class="countdown-overlay" id="countdownOverlay">
+                        <div class="countdown-number" id="countdownNumber">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-open" id="btnOpen">
+                🎁 mở quà tặng bạn kiều 💗
+            </button>
+        </div>
+
+        <!-- KHU VỰC TIN NHẮN -->
+        <div class="msg-area" id="msgArea">
+            <div class="waiting-msg" id="waitingMsg">
+                💭 Nhấn nút mở quà để nhận 400 dòng tin nhắn an ủi...
+            </div>
+        </div>
+
+        <div class="msg-counter" id="msgCounter">0 / 400</div>
+
+        <!-- CHỮ KÝ -->
+        <div class="signature">
+            <span>💕 Vphong gửi bạn Kiều 💕</span>
+        </div>
+    </div>
+
+    <script>
+        // ─────────────────────────────────────────────
+        // 1. DANH SÁCH 400 TIN NHẮN AN ỦI (KHÔNG LẶP)
+        // ─────────────────────────────────────────────
+        function generateMessages() {
+            const templates = [
+                "Đừng buồn nhé Kiều, thất bại chỉ là một bước đệm để thành công vươn xa hơn.",
+                "Bạn mạnh mẽ lắm, chỉ cần cố gắng thêm một chút nữa thôi!",
+                "Mỗi lần vấp ngã là một lần ta học được cách đứng lên kiên cường hơn.",
+                "Kiều à, con đường phía trước còn rất rộng mở, đừng để một kết quả làm mờ đi ánh sáng của bạn.",
+                "Thất bại hôm nay là bài học quý giá cho ngày mai rực rỡ.",
+                "Bạn xinh đẹp và tài năng, chỉ cần tin vào chính mình là đủ.",
+                "Điểm số không định nghĩa con người bạn, trái tim bạn mới là điều quan trọng nhất.",
+                "Hãy nhớ rằng, phía sau mỗi đám mây đen luôn có ánh mặt trời đang chờ.",
+                "Kiều ơi, đôi khi thất bại lại là cơ hội để ta tìm ra con đường đúng đắn hơn.",
+                "Mọi chuyện rồi sẽ ổn thôi, chỉ cần bạn không bỏ cuộc.",
+                "Bạn đã làm hết sức mình, đó mới là điều đáng tự hào.",
+                "Cuộc sống không phải lúc nào cũng suôn sẻ, nhưng chính những lúc khó khăn làm ta trưởng thành.",
+                "Kiều à, tương lai còn dài, đừng để một kết quả nhỏ làm mất đi niềm tin.",
+                "Có những cánh cửa đóng lại để mở ra những cánh cửa lớn hơn.",
+                "Bạn xứng đáng với những điều tốt đẹp nhất, đừng tự trách mình.",
+                "Thành công không phải là đích đến, mà là hành trình bạn đã đi qua.",
+                "Kiều hãy giữ vững niềm tin, ngày mai sẽ tươi sáng hơn.",
+                "Đôi khi ta cần thất bại để biết mình mạnh mẽ đến nhường nào.",
+                "Bạn không cô đơn đâu, luôn có những người yêu thương bạn.",
+                "Hãy để nỗi buồn đi qua và đón chào những điều mới mẻ.",
+                "Kiều à, bạn là một bông hoa đẹp, dù có giông bão cũng không thể làm bạn héo úa.",
+                "Mỗi ngày mới là một cơ hội mới, hãy bắt đầu lại từ những điều nhỏ nhất.",
+                "Đừng so sánh mình với ai khác, mỗi người có một hành trình riêng.",
+                "Thất bại hôm nay sẽ là động lực cho thành công ngày mai.",
+                "Kiều ơi, bạn đã dũng cảm lắm khi đối diện với kỳ thi này.",
+                "Hãy mỉm cười nhé, vì cuộc sống luôn có những điều kỳ diệu đang chờ.",
+                "Điều quan trọng không phải là ngã ở đâu, mà là bạn chọn đứng dậy như thế nào.",
+                "Kiều à, bạn là một người đặc biệt, đừng để ai hay điều gì làm bạn nghi ngờ điều đó.",
+                "Tin vào bản thân mình, bạn có thể làm được mọi thứ.",
+                "Hãy nhìn về phía trước, những điều tốt đẹp nhất vẫn đang chờ bạn.",
+                "Cuộc đời như một cuốn sách, những trang buồn rồi sẽ qua để đến những trang vui.",
+                "Kiều yêu quý, hãy giữ trái tim luôn ấm áp và tràn đầy hy vọng.",
+                "Đừng để một kết quả làm lu mờ những nỗ lực của bạn.",
+                "Bạn đã cố gắng hết mình, đó là điều quan trọng nhất.",
+                "Mọi thứ rồi sẽ ổn, chỉ cần bạn không ngừng bước tiếp.",
+                "Kiều à, hãy cho mình thời gian để hồi phục và đứng dậy mạnh mẽ hơn.",
+                "Thành công đến với những ai không bỏ cuộc, và bạn chính là người đó.",
+                "Đôi khi vấp ngã giúp ta nhìn rõ hơn con đường mình nên đi.",
+                "Kiều ơi, bạn đẹp nhất khi bạn mỉm cười, hãy giữ nụ cười đó nhé.",
+                "Tương lai còn rất nhiều cơ hội, đừng đóng cửa trái tim mình.",
+                "Bạn xứng đáng được hạnh phúc, đừng để thất bại làm bạn quên đi điều đó.",
+                "Hãy nhớ rằng, thất bại là mẹ của thành công.",
+                "Kiều à, bạn là một chiến binh thực thụ, hãy tự hào về bản thân.",
+                "Đôi khi ta cần lùi một bước để bước tới xa hơn.",
+                "Bạn có một trái tim nhân hậu và một tâm hồn đẹp, đó mới là giá trị thật.",
+                "Kiều ơi, hãy yêu thương bản thân mình nhiều hơn.",
+                "Sức mạnh không đến từ thể chất, mà đến từ ý chí không khuất phục.",
+                "Mỗi thất bại là một bài học để bạn hoàn thiện mình hơn.",
+                "Bạn đã làm tốt lắm, đừng tự trách mình quá nhiều.",
+                "Kiều à, bạn có thể làm được những điều tuyệt vời, hãy tin vào điều đó.",
+                "Thất bại không phải là dấu chấm hết, mà là dấu phẩy trong câu chuyện cuộc đời bạn.",
+                "Bạn mạnh mẽ hơn bạn nghĩ, hãy đứng dậy và bước tiếp.",
+                "Đôi khi những điều tồi tệ nhất lại dẫn đến những điều tốt đẹp nhất.",
+                "Kiều à, hãy giữ vững niềm tin vào bản thân và tương lai.",
+                "Bạn không thất bại, bạn chỉ đang học cách thành công mà thôi.",
+                "Hãy để thời gian chữa lành và để trái tim bạn dẫn lối.",
+                "Kiều ơi, bạn có một tương lai rộng mở đang chờ đón.",
+                "Đừng để một kết quả làm bạn quên đi những ước mơ của mình.",
+                "Bạn là một người đặc biệt, hãy luôn nhớ điều đó.",
+                "Kiều à, cuộc sống còn rất nhiều điều kỳ diệu đang chờ bạn khám phá.",
+                "Hãy mỉm cười vì ngày mai sẽ tươi sáng hơn.",
+                "Bạn đã dũng cảm lắm khi đối diện với thử thách này.",
+                "Kiều ơi, đừng để ai làm bạn nghi ngờ giá trị của mình.",
+                "Thất bại hôm nay chỉ là một phần nhỏ trong câu chuyện lớn của cuộc đời bạn.",
+                "Bạn có thể đứng dậy và mạnh mẽ hơn bao giờ hết.",
+                "Kiều à, hãy cho mình cơ hội để chữa lành và bắt đầu lại.",
+                "Những điều tốt đẹp nhất thường đến sau những khó khăn nhất.",
+                "Bạn không bao giờ đơn độc, luôn có những người yêu thương bên cạnh.",
+                "Kiều à, hãy giữ trái tim luôn tràn đầy hy vọng và yêu thương.",
+                "Mỗi ngày trôi qua là một cơ hội mới để bạn tỏa sáng.",
+                "Đừng để thất bại làm bạn mất đi niềm tin vào bản thân.",
+                "Kiều ơi, bạn là một người phi thường trong mắt những người yêu thương bạn.",
+                "Hãy tin rằng mọi chuyện xảy ra đều có lý do của nó.",
+                "Bạn đã làm hết sức mình và đó là điều đáng tự hào.",
+                "Kiều à, tương lai còn rất nhiều điều tuyệt vời đang chờ đón bạn.",
+                "Đôi khi ta cần thất bại để trân trọng thành công hơn.",
+                "Bạn xứng đáng được yêu thương và hạnh phúc.",
+                "Kiều à, hãy giữ vững tinh thần và tiếp tục bước về phía trước.",
+                "Những khó khăn hôm nay sẽ rèn luyện bạn thành một người mạnh mẽ hơn.",
+                "Đừng quên rằng bạn có một trái tim ấm áp và một tâm hồn đẹp.",
+                "Kiều ơi, hãy mỉm cười vì cuộc sống luôn có những điều kỳ diệu.",
+                "Bạn là một bông hoa đẹp, dù có bão táp cũng không thể làm bạn gãy đổ.",
+                "Kiều à, bạn mạnh mẽ hơn bạn tưởng rất nhiều.",
+                "Hãy để những giọt nước mắt rửa sạch tâm hồn và làm bạn thanh thản hơn.",
+                "Thất bại không phải là kết thúc, mà là khởi đầu cho một hành trình mới.",
+                "Bạn đã cố gắng hết mình, đó mới là điều quan trọng nhất.",
+                "Kiều à, hãy yêu thương bản thân và tin vào những điều tốt đẹp.",
+                "Mỗi người đều có con đường riêng của mình, hãy kiên trì bước đi.",
+                "Đừng để một kết quả làm bạn quên đi giá trị của bản thân.",
+                "Kiều ơi, bạn là một người tuyệt vời, hãy luôn nhớ điều đó.",
+                "Hãy cho mình thời gian để chữa lành và mạnh mẽ hơn.",
+                "Bạn có thể vượt qua mọi khó khăn, chỉ cần bạn tin vào bản thân.",
+                "Kiều à, tương lai luôn rộng mở cho những ai không bỏ cuộc.",
+                "Đôi khi thất bại đến để ta học cách trân trọng thành công.",
+                "Bạn xứng đáng với những điều tốt đẹp nhất trên đời.",
+                "Kiều à, hãy giữ vững niềm tin và hy vọng vào ngày mai.",
+                "Những điều khó khăn nhất thường mở ra những cơ hội lớn nhất.",
+                "Bạn đã dũng cảm lắm khi đối diện với kỳ thi này.",
+                "Kiều ơi, đừng để thất bại làm bạn mất đi nụ cười của mình.",
+                "Bạn là một người đặc biệt và đáng yêu, hãy luôn nhớ điều đó.",
+                "Hãy đứng dậy mạnh mẽ hơn sau mỗi lần vấp ngã.",
+                "Kiều à, cuộc sống còn rất nhiều điều thú vị đang chờ bạn.",
+                "Thất bại chỉ là một phần nhỏ trong câu chuyện lớn của cuộc đời bạn.",
+                "Bạn có thể làm được những điều phi thường, hãy tin vào chính mình.",
+                "Kiều à, hãy để trái tim dẫn lối và trí óc dẫn đường.",
+                "Mỗi ngày mới là một cơ hội để bạn bắt đầu lại.",
+                "Đừng quên rằng bạn luôn có những người yêu thương và ủng hộ bạn.",
+                "Kiều ơi, hãy mỉm cười và bước tiếp, tương lai đang chờ đón bạn.",
+                "Bạn là một bông hoa đẹp trong khu vườn của cuộc đời.",
+                "Kiều à, bạn mạnh mẽ và kiên cường hơn bạn nghĩ.",
+                "Hãy để những bài học hôm nay xây dựng nên thành công của ngày mai.",
+                "Đôi khi con đường dài nhất lại đưa ta đến nơi đẹp nhất.",
+                "Bạn xứng đáng được hạnh phúc, đừng để thất bại làm bạn quên đi điều đó.",
+                "Kiều à, hãy giữ vững niềm tin vào bản thân và tương lai.",
+                "Bạn đã cố gắng hết sức mình, hãy tự hào về điều đó.",
+                "Đừng để một kết quả nhỏ làm ảnh hưởng đến tâm hồn đẹp của bạn.",
+                "Kiều ơi, bạn là một người tuyệt vời với trái tim nhân hậu.",
+                "Hãy tin rằng ngày mai sẽ tươi sáng hơn hôm nay.",
+                "Bạn có thể vượt qua mọi khó khăn, chỉ cần bạn không bỏ cuộc.",
+                "Kiều à, cuộc sống là một hành trình dài, hãy tận hưởng từng khoảnh khắc.",
+                "Thất bại không phải là dấu chấm hết, mà là cơ hội để bạn bắt đầu lại.",
+                "Bạn đã làm tốt lắm, đừng tự trách mình quá nhiều.",
+                "Kiều à, hãy yêu thương bản thân và những người xung quanh.",
+                "Mỗi thất bại là một bài học quý giá, hãy trân trọng nó.",
+                "Đôi khi ta cần lùi lại để nhìn thấy con đường rộng mở hơn.",
+                "Kiều ơi, bạn đẹp nhất khi bạn mỉm cười và tỏa sáng.",
+                "Bạn là một người phi thường trong mắt những người yêu quý bạn.",
+                "Kiều à, hãy giữ vững tinh thần và tiếp tục bước về phía trước.",
+                "Hãy nhớ rằng, thất bại là một phần của thành công.",
+                "Những điều tốt đẹp nhất trong cuộc sống thường đến bất ngờ nhất.",
+                "Bạn xứng đáng với tất cả những điều tốt đẹp trên thế giới.",
+                "Kiều à, hãy tin rằng bạn có thể làm được mọi điều.",
+                "Đừng để thất bại làm bạn mất đi ước mơ và đam mê.",
+                "Bạn đã dũng cảm lắm khi đối diện với thử thách này.",
+                "Kiều ơi, hãy mỉm cười vì ngày mai sẽ tươi đẹp hơn.",
+                "Bạn là một bông hoa rực rỡ, đừng để ai làm bạn héo úa.",
+                "Kiều à, bạn có thể làm được mọi thứ nếu bạn tin vào bản thân.",
+                "Hãy để thời gian chữa lành những vết thương trong lòng bạn.",
+                "Mỗi khó khăn là một cơ hội để bạn trở nên mạnh mẽ hơn.",
+                "Bạn xứng đáng được yêu thương và trân trọng.",
+                "Kiều à, hãy giữ vững niềm tin và hy vọng vào tương lai.",
+                "Bạn đã cố gắng hết sức mình, đó là điều quan trọng nhất.",
+                "Đừng để một kết quả làm bạn quên đi giá trị thật của mình.",
+                "Kiều ơi, bạn là một người đặc biệt và đáng yêu.",
+                "Hãy mỉm cười nhé, vì cuộc sống luôn có những điều kỳ diệu.",
+                "Bạn mạnh mẽ và kiên cường hơn bạn nghĩ rất nhiều.",
+                "Kiều à, tương lai rộng mở đang chờ đón bạn phía trước.",
+                "Thất bại không phải là kết thúc, mà là khởi đầu mới.",
+                "Bạn đã làm tốt lắm, hãy tự hào về bản thân mình.",
+                "Kiều à, hãy yêu thương và chăm sóc bản thân nhiều hơn.",
+                "Mỗi ngày là một cơ hội để bạn tỏa sáng và thành công.",
+                "Đừng quên rằng bạn luôn có những người thương yêu bên cạnh.",
+                "Kiều ơi, hãy tin vào những điều tốt đẹp sẽ đến.",
+                "Bạn là một người tuyệt vời với một trái tim ấm áp.",
+                "Kiều à, bạn có thể vượt qua mọi thử thách trong cuộc sống.",
+                "Hãy để những bài học hôm nay làm bạn trưởng thành hơn.",
+                "Những khó khăn chỉ là tạm thời, bạn sẽ vượt qua mà thôi.",
+                "Bạn xứng đáng với những điều tốt đẹp nhất trong cuộc đời.",
+                "Kiều à, hãy giữ vững niềm tin và không ngừng cố gắng.",
+                "Bạn đã dũng cảm lắm khi đối diện với kỳ thi này.",
+                "Đừng để thất bại làm bạn mất đi nụ cười của mình.",
+                "Kiều ơi, bạn là một bông hoa đẹp trong vườn đời.",
+                "Hãy mỉm cười và bước tiếp, tương lai đang chờ đón bạn.",
+                "Bạn có thể làm được những điều phi thường, hãy tin vào bản thân.",
+                "Kiều à, cuộc sống còn rất nhiều điều thú vị đang chờ bạn khám phá.",
+                "Thất bại chỉ là một phần nhỏ trong hành trình của bạn.",
+                "Bạn xứng đáng được hạnh phúc và yêu thương.",
+                "Kiều à, hãy giữ vững tinh thần và tiếp tục chiến đấu.",
+                "Mỗi ngày mới là một cơ hội để bạn bắt đầu lại.",
+                "Đừng quên rằng bạn có một trái tim ấm áp và đẹp đẽ.",
+                "Kiều ơi, hãy tin vào những điều tốt đẹp sẽ đến với bạn.",
+                "Bạn là một người đặc biệt và đáng yêu trong mắt mọi người.",
+                "Kiều à, bạn mạnh mẽ và kiên cường hơn bạn tưởng.",
+                "Hãy để những thất bại hôm nay trở thành động lực cho ngày mai.",
+                "Những điều tốt đẹp nhất thường đến sau những khó khăn nhất.",
+                "Bạn đã cố gắng hết sức mình, đó là điều đáng tự hào.",
+                "Kiều à, hãy yêu thương bản thân và những người xung quanh.",
+                "Bạn xứng đáng với tất cả những điều tốt đẹp trên đời.",
+                "Đừng để một kết quả làm bạn mất đi niềm tin vào bản thân.",
+                "Kiều ơi, hãy mỉm cười và tỏa sáng như một vì sao.",
+                "Bạn là một bông hoa rực rỡ, đừng để ai làm bạn héo tàn.",
+                "Kiều à, bạn có thể vượt qua mọi khó khăn nếu bạn tin.",
+                "Hãy nhớ rằng, thất bại là một phần không thể thiếu của thành công.",
+                "Mỗi thất bại là một bài học quý giá cho tương lai.",
+                "Bạn xứng đáng được yêu thương và trân trọng mỗi ngày.",
+                "Kiều à, hãy giữ vững niềm tin và hy vọng vào cuộc sống.",
+                "Bạn đã dũng cảm lắm khi đối diện với thử thách này.",
+                "Đừng để thất bại làm bạn quên đi giá trị của bản thân.",
+                "Kiều ơi, bạn là một người tuyệt vời và đáng yêu.",
+                "Hãy mỉm cười nhé, vì cuộc sống luôn có những điều kỳ diệu.",
+                "Bạn mạnh mẽ và kiên cường hơn bạn nghĩ rất nhiều.",
+                "Kiều à, tương lai rộng mở đang chờ đón bạn phía trước.",
+                "Thất bại không phải là kết thúc, mà là khởi đầu mới.",
+                "Bạn đã làm tốt lắm, hãy tự hào về bản thân mình.",
+                "Kiều à, hãy yêu thương và chăm sóc bản thân nhiều hơn.",
+                "Mỗi ngày là một cơ hội để bạn tỏa sáng và thành công.",
+                "Đừng quên rằng bạn luôn có những người thương yêu bên cạnh.",
+                "Kiều ơi, hãy tin vào những điều tốt đẹp sẽ đến.",
+                "Bạn là một người tuyệt vời với một trái tim ấm áp.",
+                "Kiều à, bạn có thể vượt qua mọi thử thách trong cuộc sống.",
+                "Hãy để những bài học hôm nay làm bạn trưởng thành hơn.",
+                "Những khó khăn chỉ là tạm thời, bạn sẽ vượt qua mà thôi.",
+                "Bạn xứng đáng với những điều tốt đẹp nhất trong cuộc đời.",
+                "Kiều à, hãy giữ vững niềm tin và không ngừng cố gắng.",
+                "Bạn đã dũng cảm lắm khi đối diện với kỳ thi này.",
+                "Đừng để thất bại làm bạn mất đi nụ cười của mình.",
+                "Kiều ơi, bạn là một bông hoa đẹp trong vườn đời.",
+                "Hãy mỉm cười và bước tiếp, tương lai đang chờ đón bạn.",
+                "Bạn có thể làm được những điều phi thường, hãy tin vào bản thân.",
+                "Kiều à, cuộc sống còn rất nhiều điều thú vị đang chờ bạn khám phá.",
+                "Thất bại chỉ là một phần nhỏ trong hành trình của bạn.",
+                "Bạn xứng đáng được hạnh phúc và yêu thương.",
+                "Kiều à, hãy giữ vững tinh thần và tiếp tục chiến đấu.",
+                "Mỗi ngày mới là một cơ hội để bạn bắt đầu lại.",
+                "Đừng quên rằng bạn có một trái tim ấm áp và đẹp đẽ.",
+                "Kiều ơi, hãy tin vào những điều tốt đẹp sẽ đến với bạn.",
+                "Bạn là một người đặc biệt và đáng yêu trong mắt mọi người.",
+                "Kiều à, bạn mạnh mẽ và kiên cường hơn bạn tưởng.",
+                "Hãy để những thất bại hôm nay trở thành động lực cho ngày mai.",
+                "Những điều tốt đẹp nhất thường đến sau những khó khăn nhất.",
+                "Bạn đã cố gắng hết sức mình, đó là điều đáng tự hào.",
+                "Kiều à, hãy yêu thương bản thân và những người xung quanh.",
+                "Bạn xứng đáng với tất cả những điều tốt đẹp trên đời.",
+                "Đừng để một kết quả làm bạn mất đi niềm tin vào bản thân.",
+                "Kiều ơi, hãy mỉm cười và tỏa sáng như một vì sao.",
+                "Bạn là một bông hoa rực rỡ, đừng để ai làm bạn héo tàn.",
+                "Kiều à, bạn có thể vượt qua mọi khó khăn nếu bạn tin.",
+                "Hãy nhớ rằng, thất bại là một phần không thể thiếu của thành công.",
+                "Mỗi thất bại là một bài học quý giá cho tương lai.",
+                "Bạn xứng đáng được yêu thương và trân trọng mỗi ngày.",
+                "Kiều à, hãy giữ vững niềm tin và hy vọng vào cuộc sống.",
+                "Bạn đã dũng cảm lắm khi đối diện với thử thách này.",
+                "Đừng để thất bại làm bạn quên đi giá trị của bản thân.",
+                "Kiều ơi, bạn là một người tuyệt vời và đáng yêu.",
+                "Hãy mỉm cười nhé, vì cuộc sống luôn có những điều kỳ diệu.",
+                "Bạn mạnh mẽ và kiên cường hơn bạn nghĩ rất nhiều.",
+                "Kiều à, tương lai rộng mở đang chờ đón bạn phía trước.",
+                "Thất bại không phải là kết thúc, mà là khởi đầu mới.",
+                "Bạn đã làm tốt lắm, hãy tự hào về bản thân mình.",
+                "Kiều à, hãy yêu thương và chăm sóc bản thân nhiều hơn.",
+                "Mỗi ngày là một cơ hội để bạn tỏa sáng và thành công.",
+                "Đừng quên rằng bạn luôn có những người thương yêu bên cạnh.",
+                "Kiều ơi, hãy tin vào những điều tốt đẹp sẽ đến.",
+                "Bạn là một người tuyệt vời với một trái tim ấm áp.",
+                "Kiều à, bạn có thể vượt qua mọi thử thách trong cuộc sống.",
+                "Hãy để những bài học hôm nay làm bạn trưởng thành hơn.",
+                "Những khó khăn chỉ là tạm thời, bạn sẽ vượt qua mà thôi.",
+                "Bạn xứng đáng với những điều tốt đẹp nhất trong cuộc đời.",
+                "Kiều à, hãy giữ vững niềm tin và không ngừng cố gắng.",
+                "Bạn đã dũng cảm lắm khi đối diện với kỳ thi này.",
+                "Đừng để thất bại làm bạn mất đi nụ cười của mình.",
+                "Kiều ơi, bạn là một bông hoa đẹp trong vườn đời.",
+                "Hãy mỉm cười và bước tiếp, tương lai đang chờ đón bạn.",
+                "Bạn có thể làm được những điều phi thường, hãy tin vào bản thân.",
+                "Kiều à, cuộc sống còn rất nhiều điều thú vị đang chờ bạn khám phá.",
+                "Thất bại chỉ là một phần nhỏ trong hành trình của bạn.",
+                "Bạn xứng đáng được hạnh phúc và yêu thương.",
+                "Kiều à, hãy giữ vững tinh thần và tiếp tục chiến đấu.",
+                "Mỗi ngày mới là một cơ hội để bạn bắt đầu lại.",
+                "Đừng quên rằng bạn có một trái tim ấm áp và đẹp đẽ.",
+                "Kiều ơi, hãy tin vào những điều tốt đẹp sẽ đến với bạn.",
+                "Bạn là một người đặc biệt và đáng yêu trong mắt mọi người.",
+                "Kiều à, bạn mạnh mẽ và kiên cường hơn bạn tưởng.",
+                "Hãy để những thất bại hôm nay trở thành động lực cho ngày mai.",
+                "Những điều tốt đẹp nhất thường đến sau những khó khăn nhất.",
+                "Bạn đã cố gắng hết sức mình, đó là điều đáng tự hào.",
+                "Kiều à, hãy yêu thương bản thân và những người xung quanh.",
+                "Bạn xứng đáng với tất cả những điều tốt đẹp trên đời.",
+                "Đừng để một kết quả làm bạn mất đi niềm tin vào bản thân.",
+                "Kiều ơi, hãy mỉm cười và tỏa sáng như một vì sao.",
+                "Bạn là một bông hoa rực rỡ, đừng để ai làm bạn héo tàn.",
+                "Kiều à, bạn có thể vượt qua mọi khó khăn nếu bạn tin.",
+                "Hãy nhớ rằng, thất bại là một phần không thể thiếu của thành công.",
+                "Mỗi thất bại là một bài học quý giá cho tương lai.",
+                "Bạn xứng đáng được yêu thương và trân trọng mỗi ngày.",
+                "Kiều à, hãy giữ vững niềm tin và hy vọng vào cuộc sống.",
+                "Bạn đã dũng cảm lắm khi đối diện với thử thách này.",
+                "Đừng để thất bại làm bạn quên đi giá trị của bản thân.",
+                "Kiều ơi, bạn là một người tuyệt vời và đáng yêu.",
+                "Hãy mỉm cười nhé, vì cuộc sống luôn có những điều kỳ diệu.",
+                "Bạn mạnh mẽ và kiên cường hơn bạn nghĩ rất nhiều.",
+                "Kiều à, tương lai rộng mở đang chờ đón bạn phía trước.",
+                "Thất bại không phải là kết thúc, mà là khởi đầu mới.",
+                "Bạn đã làm tốt lắm, hãy tự hào về bản thân mình.",
+                "Kiều à, hãy yêu thương và chăm sóc bản thân nhiều hơn.",
+                "Mỗi ngày là một cơ hội để bạn tỏa sáng và thành công.",
+                "Đừng quên rằng bạn luôn có những người thương yêu bên cạnh.",
+                "Kiều ơi, hãy tin vào những điều tốt đẹp sẽ đến.",
+                "Bạn là một người tuyệt vời với một trái tim ấm áp.",
+                "Kiều à, bạn có thể vượt qua mọi thử thách trong cuộc sống.",
+                "Hãy để những bài học hôm nay làm bạn trưởng thành hơn.",
+                "Những khó khăn chỉ là tạm thời, bạn sẽ vượt qua mà thôi.",
+                "Bạn xứng đáng với những điều tốt đẹp nhất trong cuộc đời.",
+                "Kiều à, hãy giữ vững niềm tin và không ngừng cố gắng.",
+                "Bạn đã dũng cảm lắm khi đối diện với kỳ thi này.",
+                "Đừng để thất bại làm bạn mất đi nụ cười của mình.",
+                "Kiều ơi, bạn là một bông hoa đẹp trong vườn đời.",
+                "Hãy mỉm cười và bước tiếp, tương lai đang chờ đón bạn.",
+                "Bạn có thể làm được những điều phi thường, hãy tin vào bản thân.",
+                "Kiều à, cuộc sống còn rất nhiều điều thú vị đang chờ bạn khám phá.",
+                "Thất bại chỉ là một phần nhỏ trong hành trình của bạn.",
+                "Bạn xứng đáng được hạnh phúc và yêu thương.",
+                "Kiều à, hãy giữ vững tinh thần và tiếp tục chiến đấu.",
+                "Mỗi ngày mới là một cơ hội để bạn bắt đầu lại.",
+                "Đừng quên rằng bạn có một trái tim ấm áp và đẹp đẽ.",
+                "Kiều ơi, hãy tin vào những điều tốt đẹp sẽ đến với bạn.",
+                "Bạn là một người đặc biệt và đáng yêu trong mắt mọi người.",
+                "Kiều à, bạn mạnh mẽ và kiên cường hơn bạn tưởng.",
+                "Hãy để những thất bại hôm nay trở thành động lực cho ngày mai.",
+                "Những điều tốt đẹp nhất thường đến sau những khó khăn nhất.",
+                "Bạn đã cố gắng hết sức mình, đó là điều đáng tự hào.",
+                "Kiều à, hãy yêu thương bản thân và những người xung quanh.",
+                "Bạn xứng đáng với tất cả những điều tốt đẹp trên đời.",
+                "Đừng để một kết quả làm bạn mất đi niềm tin vào bản thân.",
+                "Kiều ơi, hãy mỉm cười và tỏa sáng như một vì sao.",
+                "Bạn là một bông hoa rực rỡ, đừng để ai làm bạn héo tàn.",
+                "Kiều à, bạn có thể vượt qua mọi khó khăn nếu bạn tin.",
+                "Hãy nhớ rằng, thất bại là một phần không thể thiếu của thành công.",
+                "Mỗi thất bại là một bài học quý giá cho tương lai.",
+                "Bạn xứng đáng được yêu thương và trân trọng mỗi ngày.",
+                "Kiều à, hãy giữ vững niềm tin và hy vọng vào cuộc sống.",
+                "Bạn đã dũng cảm lắm khi đối diện với thử thách này.",
+                "Đừng để thất bại làm bạn quên đi giá trị của bản thân.",
+                "Kiều ơi, bạn là một người tuyệt vời và đáng yêu.",
+                "Hãy mỉm cười nhé, vì cuộc sống luôn có những điều kỳ diệu."
+            ];
+
+            // Tạo danh sách 400 câu khác nhau bằng cách kết hợp các mẫu và biến thể
+            const finalMessages = [];
+            const usedSet = new Set();
+
+            // Hàm thêm câu với biến thể
+            function addVariant(base, suffix) {
+                let msg = base;
+                if (suffix) {
+                    const variants = [
+                        ` ${suffix}`, ` ${suffix} 💗`, ` ${suffix} 🌸`, ` ${suffix} 💖`,
+                        ` ${suffix} ✨`, ` ${suffix} 🌷`, ` ${suffix} 💕`, ` ${suffix} 🌼`,
+                        ` ${suffix} 🌟`, ` ${suffix} 💝`, ` ${suffix} 🥰`, ` ${suffix} 😊`,
+                        ` ${suffix} 💞`, ` ${suffix} 🌹`, ` ${suffix} 🌻`, ` ${suffix} 💓`,
+                        ` ${suffix} 🌿`, ` ${suffix} ☀️`, ` ${suffix} 🌈`, ` ${suffix} 🎀`,
+                        ` ${suffix} 💗🌸`, ` ${suffix} 💖✨`, ` ${suffix} 🌷💕`, ` ${suffix} 🌼🌟`,
+                        ` ${suffix} 💝🥰`, ` ${suffix} 😊💞`, ` ${suffix} 🌹🌻`, ` ${suffix} 💓🌿`,
+                        ` ${suffix} ☀️🌈`, ` ${suffix} 🎀💗`
+                    ];
+                    const pick = variants[Math.floor(Math.random() * variants.length)];
+                    msg = base + pick;
+                }
+                return msg;
+            }
+
+            // Lấy các câu gốc và tạo biến thể
+            const baseMessages = templates.slice();
+            // Trộn để đa dạng
+            for (let i = baseMessages.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [baseMessages[i], baseMessages[j]] = [baseMessages[j], baseMessages[i]];
+            }
+
+            // Tạo 400 câu
+            const suffixList = ['💗', '🌸', '💖', '✨', '🌷', '💕', '🌼', '🌟', '💝', '🥰', '😊', '💞', '🌹', '🌻', '💓', '🌿', '☀️', '🌈', '🎀'];
+            let index = 0;
+            while (finalMessages.length < 400) {
+                const base = baseMessages[index % baseMessages.length];
+                const suffix = suffixList[Math.floor(Math.random() * suffixList.length)];
+                let msg = addVariant(base, suffix);
+                // Đảm bảo không trùng lặp
+                let attempt = 0;
+                while (usedSet.has(msg) && attempt < 50) {
+                    const newSuffix = suffixList[Math.floor(Math.random() * suffixList.length)];
+                    msg = addVariant(base, newSuffix);
+                    attempt++;
+                }
+                if (!usedSet.has(msg)) {
+                    usedSet.add(msg);
+                    finalMessages.push(msg);
+                }
+                index++;
+                // Nếu vòng lặp quá dài, thoát
+                if (index > baseMessages.length * 10) break;
+            }
+
+            // Nếu chưa đủ 400, bổ sung thêm
+            while (finalMessages.length < 400) {
+                const base = baseMessages[Math.floor(Math.random() * baseMessages.length)];
+                const suffix = suffixList[Math.floor(Math.random() * suffixList.length)];
+                let msg = addVariant(base, suffix);
+                if (!usedSet.has(msg)) {
+                    usedSet.add(msg);
+                    finalMessages.push(msg);
+                }
+            }
+
+            return finalMessages;
+        }
+
+        // ─────────────────────────────────────────────
+        // 2. BIẾN & DOM
+        // ─────────────────────────────────────────────
+        const messages = generateMessages();
+        let currentIndex = 0;
+        let isOpening = false;
+        let countdownValue = 5;
+        let countdownInterval = null;
+        let msgInterval = null;
+
+        const giftBox = document.getElementById('giftBox');
+        const giftWrap = document.getElementById('giftWrap');
+        const btnOpen = document.getElementById('btnOpen');
+        const countdownOverlay = document.getElementById('countdownOverlay');
+        const countdownNumber = document.getElementById('countdownNumber');
+        const msgArea = document.getElementById('msgArea');
+        const msgCounter = document.getElementById('msgCounter');
+        const waitingMsg = document.getElementById('waitingMsg');
+
+        // ─────────────────────────────────────────────
+        // 3. HẠT RƠI (hoa, tim, 🥰)
+        // ─────────────────────────────────────────────
+        const particlesContainer = document.getElementById('particles-container');
+        const particleEmojis = ['🌸', '🌷', '🌺', '🌼', '🌻', '🌹', '❤️', '💗', '💖', '🥰', '💕', '✨', '🌸', '❤️', '🥰'];
+
+        function createParticle() {
+            const el = document.createElement('div');
+            el.className = 'falling-particle';
+            el.textContent = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+            const size = 18 + Math.random() * 30;
+            el.style.fontSize = size + 'px';
+            el.style.left = Math.random() * 100 + '%';
+            el.style.top = '-30px';
+            el.style.opacity = 0.6 + Math.random() * 0.4;
+            const duration = 6 + Math.random() * 10;
+            el.style.animationDuration = duration + 's';
+            el.style.transform = `rotate(${Math.random() * 360}deg)`;
+            particlesContainer.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000 + 500);
+        }
+
+        // thả hạt liên tục
+        let particleInterval = setInterval(() => {
+            const count = 1 + Math.floor(Math.random() * 3);
+            for (let i = 0; i < count; i++) createParticle();
+        }, 300);
+
+        // thêm một đợt ban đầu
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => createParticle(), i * 150);
+        }
+
+        // ─────────────────────────────────────────────
+        // 4. MỞ HỘP + COUNTDOWN
+        // ─────────────────────────────────────────────
+        btnOpen.addEventListener('click', startCountdown);
+
+        function startCountdown() {
+            if (isOpening) return;
+            isOpening = true;
+            btnOpen.disabled = true;
+            countdownValue = 5;
+            countdownNumber.textContent = countdownValue;
+            countdownOverlay.classList.add('show');
+
+            countdownInterval = setInterval(() => {
+                countdownValue--;
+                if (countdownValue > 0) {
+                    countdownNumber.textContent = countdownValue;
+                    // hiệu ứng pop lại
+                    countdownNumber.style.animation = 'none';
+                    void countdownNumber.offsetHeight;
+                    countdownNumber.style.animation = 'popNum 0.8s ease-out';
+                } else {
+                    clearInterval(countdownInterval);
+                    countdownOverlay.classList.remove('show');
+                    // mở hộp
+                    giftBox.classList.add('open');
+                    btnOpen.textContent = '🎉 Đã mở quà! 💗';
+                    btnOpen.style.background = 'linear-gradient(135deg, #f06292, #ec407a)';
+
+                    // bắt đầu đổ tin nhắn
+                    startMessaging();
+                }
+            }, 1000);
+        }
+
+        // ─────────────────────────────────────────────
+        // 5. ĐỔ TIN NHẮN TỪ TỪ
+        // ─────────────────────────────────────────────
+        function startMessaging() {
+            // xóa waiting msg
+            if (waitingMsg) waitingMsg.remove();
+
+            let delay = 0;
+            const interval = 120; // ms mỗi tin
+
+            msgInterval = setInterval(() => {
+                if (currentIndex < messages.length) {
+                    const msg = messages[currentIndex];
+                    const div = document.createElement('div');
+                    div.className = 'msg-item';
+                    div.textContent = msg;
+                    msgArea.appendChild(div);
+                    msgArea.scrollTop = msgArea.scrollHeight;
+                    currentIndex++;
+                    msgCounter.textContent = `${currentIndex} / ${messages.length}`;
+
+                    // thêm hạt rơi khi có tin mới
+                    if (currentIndex % 3 === 0) {
+                        for (let i = 0; i < 2; i++) {
+                            setTimeout(() => createParticle(), i * 100);
+                        }
+                    }
+                } else {
+                    clearInterval(msgInterval);
+                    msgCounter.textContent = `🎉 ${messages.length} / ${messages.length} - Đã xong! 💗`;
+                    // bắn thêm hoa
+                    for (let i = 0; i < 30; i++) {
+                        setTimeout(() => createParticle(), i * 80);
+                    }
+                    // thông báo kết thúc
+                    const finalMsg = document.createElement('div');
+                    finalMsg.className = 'msg-item';
+                    finalMsg.style.background = 'rgba(233,30,99,0.12)';
+                    finalMsg.style.borderLeftColor = '#d81b60';
+                    finalMsg.style.fontWeight = '700';
+                    finalMsg.style.textAlign = 'center';
+                    finalMsg.innerHTML = '🌸💗 Tất cả những dòng tin nhắn này là từ trái tim dành cho bạn Kiều! 💗🌸<br>Hãy luôn mỉm cười và tin vào chính mình nhé! 🥰✨';
+                    msgArea.appendChild(finalMsg);
+                    msgArea.scrollTop = msgArea.scrollHeight;
+                }
+            }, interval);
+        }
+
+        // ─────────────────────────────────────────────
+        // 6. TĂNG CƯỜNG HIỆU ỨNG RƠI KHI CUỘN
+        // ─────────────────────────────────────────────
+        // thêm hạt khi người dùng tương tác
+        document.addEventListener('click', () => {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => createParticle(), i * 120);
+            }
+        });
+
+        // ─────────────────────────────────────────────
+        // 7. DỌN DẸP KHI RỜI
+        // ─────────────────────────────────────────────
+        window.addEventListener('beforeunload', () => {
+            clearInterval(particleInterval);
+            clearInterval(msgInterval);
+            clearInterval(countdownInterval);
+        });
+
+        console.log('🌸💗 Món quà dành cho bạn Kiều đã sẵn sàng! 💗🌸');
+        console.log('💕 400 dòng tin nhắn an ủi từ Vphong 💕');
+    </script>
+</body>
+</html>
